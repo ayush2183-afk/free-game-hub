@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <title>PlayNova — 20 Free Browser Games</title>
+  <meta name="description" content="Play 20 quick, free browser games in PlayNova Arcade.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307111f'/%3E%3Cpath d='M14 12h40l-8 40H6z' fill='%23b9ff3d'/%3E%3Ctext x='21' y='44' font-family='Arial' font-weight='800' font-size='32' fill='%2307111f'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="nav">
+    <a class="brand" href="#" aria-label="PlayNova home">
+      <span class="brand-mark">P</span>
+      <span>PLAYNOVA</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a class="active" href="#games">Games</a>
+      <a href="#featured">Featured</a>
+      <a href="#leaderboard">Leaderboard</a>
+    </nav>
+    <button class="icon-button" id="themeButton" aria-label="Toggle theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.64 5.64l1.42 1.42M16.94 16.94l1.42 1.42M18.36 5.64l-1.42 1.42M7.06 16.94l-1.42 1.42M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="featured">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> INSTANT PLAY</p>
+        <h1>YOUR NEXT<br><em>HIGH SCORE</em><br>STARTS HERE.</h1>
+        <p class="hero-text">Twenty quick games. One endless arcade. No downloads, no waiting—just play.</p>
+        <button class="primary-button" id="randomButton">
+          <span>PLAY RANDOM</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+      <div class="hero-art" aria-label="Neon arcade illustration">
+        <div class="orb orb-one"></div>
+        <div class="orb orb-two"></div>
+        <div class="machine">
+          <div class="machine-screen">
+            <div class="pixel-ship"><span></span></div>
+            <div class="stars" id="stars"></div>
+            <div class="scanline"></div>
+          </div>
+          <div class="machine-controls"><i></i><i></i><b></b></div>
+        </div>
+        <div class="floating-chip chip-a">+100</div>
+        <div class="floating-chip chip-b">×3</div>
+      </div>
+    </section>
+
+    <section class="games-section" id="games">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> THE ARCADE</p>
+          <h2>CHOOSE YOUR GAME</h2>
+        </div>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+          <input id="gameSearch" type="search" placeholder="Search games" aria-label="Search games">
+        </div>
+      </div>
+      <div class="game-grid" id="gameGrid"></div>
+    </section>
+
+    <section class="leaderboard" id="leaderboard">
+      <div>
+        <p class="eyebrow"><span></span> PERSONAL BEST</p>
+        <h2>YOUR SCORES</h2>
+      </div>
+      <div class="score-card">
+        <span>Local high scores are saved in this browser</span>
+        <strong id="totalScore">0</strong>
+      </div>
+    </section>
+  </main>
+
+  <div class="game-modal" id="gameModal" aria-hidden="true">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <p id="modalCategory">ARCADE</p>
+          <h3 id="modalTitle">Game</h3>
+        </div>
+        <div class="modal-actions">
+          <div class="score-pill">SCORE <strong id="modalScore">0</strong></div>
+          <button class="close-button" id="closeModal" aria-label="Close game">×</button>
+        </div>
+      </div>
+      <div class="game-stage" id="gameStage">
+        <canvas id="gameCanvas" width="720" height="480"></canvas>
+        <div class="game-overlay" id="gameOverlay">
+          <strong id="overlayTitle">READY?</strong>
+          <p id="overlayText">Press start to play</p>
+          <button id="startGame" class="primary-button">START GAME</button>
+        </div>
+      </div>
+      <p class="game-tip" id="gameTip">Use arrow keys or WASD to move.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
